@@ -159,6 +159,167 @@ const relatedPosts = blogPosts.map((p, i) => {
   />
 </Layout>
 
+<script>
+  function initBlogGalleries() {
+    document.querySelectorAll('.blog-content .blog-gallery').forEach((gallery, gIdx) => {
+      const figures = Array.from(gallery.querySelectorAll(':scope > figure'));
+      if (figures.length === 0) return;
+
+      gallery.setAttribute('tabindex', '0');
+      gallery.setAttribute('role', 'region');
+      gallery.setAttribute('aria-roledescription', 'carousel');
+
+      const stage = document.createElement('div');
+      stage.className = 'blog-gallery-stage';
+      figures.forEach((fig, i) => {
+        const img = fig.querySelector('img');
+        if (img) img.setAttribute('draggable', 'false');
+        fig.classList.toggle('is-active', i === 0);
+        fig.setAttribute('aria-hidden', i === 0 ? 'false' : 'true');
+        stage.appendChild(fig);
+      });
+
+      if (figures.length === 1) {
+        gallery.appendChild(stage);
+        return;
+      }
+
+      const prevZone = document.createElement('button');
+      prevZone.type = 'button';
+      prevZone.className = 'blog-gallery-zone blog-gallery-zone-prev';
+      prevZone.setAttribute('aria-label', 'Previous photo');
+      prevZone.setAttribute('tabindex', '-1');
+
+      const nextZone = document.createElement('button');
+      nextZone.type = 'button';
+      nextZone.className = 'blog-gallery-zone blog-gallery-zone-next';
+      nextZone.setAttribute('aria-label', 'Next photo');
+      nextZone.setAttribute('tabindex', '-1');
+
+      stage.append(prevZone, nextZone);
+
+      const thumbsWrap = document.createElement('div');
+      thumbsWrap.className = 'blog-gallery-thumbs';
+      thumbsWrap.setAttribute('aria-label', 'Photo thumbnails');
+      const thumbs = figures.map((fig, i) => {
+        const srcImg = fig.querySelector('img');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'blog-gallery-thumb';
+        btn.setAttribute('aria-label', `Photo ${i + 1}`);
+        if (srcImg) {
+          const thumbImg = document.createElement('img');
+          thumbImg.src = srcImg.getAttribute('src') || '';
+          thumbImg.alt = '';
+          thumbImg.loading = 'lazy';
+          thumbImg.decoding = 'async';
+          thumbImg.setAttribute('draggable', 'false');
+          btn.appendChild(thumbImg);
+        }
+        thumbsWrap.appendChild(btn);
+        return btn;
+      });
+      stage.appendChild(thumbsWrap);
+
+      gallery.appendChild(stage);
+
+      const scrub = document.createElement('div');
+      scrub.className = 'blog-gallery-scrub';
+      scrub.setAttribute('role', 'slider');
+      scrub.setAttribute('tabindex', '0');
+      scrub.setAttribute('aria-label', 'Gallery progress');
+      scrub.setAttribute('aria-valuemin', '0');
+      scrub.setAttribute('aria-valuemax', '100');
+      scrub.setAttribute('aria-valuenow', '0');
+
+      const fill = document.createElement('span');
+      fill.className = 'blog-gallery-scrub-fill';
+      const knob = document.createElement('span');
+      knob.className = 'blog-gallery-scrub-knob';
+      scrub.append(fill, knob);
+      gallery.appendChild(scrub);
+
+      let index = 0;
+      const total = figures.length;
+      let timer = null;
+
+      function show(i) {
+        index = ((i % total) + total) % total;
+        figures.forEach((fig, idx) => {
+          const active = idx === index;
+          fig.classList.toggle('is-active', active);
+          fig.setAttribute('aria-hidden', active ? 'false' : 'true');
+        });
+        thumbs.forEach((btn, idx) => btn.classList.toggle('is-active', idx === index));
+        const f = total > 1 ? index / (total - 1) : 0;
+        fill.style.transform = `scaleX(${f})`;
+        knob.style.left = `${f * 100}%`;
+        scrub.setAttribute('aria-valuenow', String(Math.round(f * 100)));
+      }
+
+      function stopAuto() {
+        if (timer) { clearInterval(timer); timer = null; }
+      }
+      function startAuto() {
+        stopAuto();
+        timer = setInterval(() => show(index + 1), 3800);
+      }
+
+      prevZone.addEventListener('click', () => { stopAuto(); show(index - 1); startAuto(); });
+      nextZone.addEventListener('click', () => { stopAuto(); show(index + 1); startAuto(); });
+      thumbs.forEach((btn, idx) => {
+        btn.addEventListener('click', () => { stopAuto(); show(idx); startAuto(); });
+      });
+
+      // Touch swipe on stage
+      let x0 = 0;
+      stage.addEventListener('touchstart', (e) => { x0 = e.changedTouches[0].clientX; stopAuto(); }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) show(dx < 0 ? index + 1 : index - 1);
+        startAuto();
+      }, { passive: true });
+
+      // Keyboard arrows
+      gallery.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); stopAuto(); show(index + 1); startAuto(); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); stopAuto(); show(index - 1); startAuto(); }
+      });
+
+      // Scrubber click/drag
+      let seeking = false;
+      function seek(clientX) {
+        const r = scrub.getBoundingClientRect();
+        const f = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+        show(Math.round(f * (total - 1)));
+      }
+      scrub.addEventListener('pointerdown', (e) => {
+        seeking = true;
+        stopAuto();
+        try { scrub.setPointerCapture(e.pointerId); } catch {}
+        seek(e.clientX);
+      });
+      scrub.addEventListener('pointermove', (e) => { if (seeking) seek(e.clientX); });
+      scrub.addEventListener('pointerup', () => { seeking = false; startAuto(); });
+      scrub.addEventListener('pointercancel', () => { seeking = false; startAuto(); });
+
+      // Pause only while hovering the thumbnail strip so resting cursor never freezes the loop
+      thumbsWrap.addEventListener('pointerenter', stopAuto, { passive: true });
+      thumbsWrap.addEventListener('pointerleave', startAuto, { passive: true });
+      document.addEventListener('visibilitychange', () => { document.hidden ? stopAuto() : startAuto(); });
+
+      show(0);
+      // Stagger initial loop start slightly across sections so the page feels alive
+      setTimeout(() => {
+        if (!document.hidden && !seeking) startAuto();
+      }, (gIdx % 4) * 600);
+    });
+  }
+
+  if (document.readyState !== 'loading') initBlogGalleries();
+  else document.addEventListener('DOMContentLoaded', initBlogGalleries);
+</script>
+
 <style>
   /* ── Blog post masthead — typographic hero ───────────────────────── */
   .blog-hero {

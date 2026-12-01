@@ -67,10 +67,10 @@ const { items, studioLabel, minRead, readArticle, ariaLabel, eyebrow, heading, i
 <style>
   .blog-journal { background-color: var(--color-sand-light); border-top: 1px solid var(--color-sand-dark); }
 
-  .jrnl { position: relative; outline: none; margin-top: 3.5rem; }
+  .jrnl { position: relative; outline: none; max-width: 1400px; margin: 3.5rem auto 0; padding: 0 var(--spacing-md); }
   .jrnl-track {
     display: flex; gap: 3rem; list-style: none; margin: 0;
-    padding: 0 max(2rem, calc((100vw - 1400px) / 2 + 2rem)) 0.5rem;
+    padding: 0 0 0.5rem;
     overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
     -webkit-overflow-scrolling: touch; cursor: grab;
   }
@@ -83,7 +83,7 @@ const { items, studioLabel, minRead, readArticle, ariaLabel, eyebrow, heading, i
   }
   .jrnl-scrub {
     position: relative;
-    margin: 2rem max(2rem, calc((100vw - 1400px) / 2 + 2rem)) 0;
+    margin: 2rem 0 0;
     height: 22px; display: flex; align-items: center;
     cursor: pointer; touch-action: none; outline: none;
   }
@@ -128,10 +128,6 @@ const { items, studioLabel, minRead, readArticle, ariaLabel, eyebrow, heading, i
   @media (max-width: 900px) {
     .jrnl-track { gap: 2rem; }
     .jrnl-item { flex-basis: clamp(268px, 82vw, 340px); }
-  }
-  @media (max-width: 768px) {
-    .jrnl-track { padding-left: 2rem; padding-right: 2rem; }
-    .jrnl-scrub { margin-left: 2rem; margin-right: 2rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     .journal-image { transition: none; }

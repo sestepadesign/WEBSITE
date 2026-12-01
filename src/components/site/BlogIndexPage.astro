@@ -805,10 +805,10 @@ const total = heroSlides.length;
   }
   .works-desc { margin-top: 1rem; max-width: 520px; color: var(--color-charcoal-light); line-height: 1.7; }
 
-  .pf { position: relative; outline: none; }
+  .pf { position: relative; outline: none; max-width: 1400px; margin: 0 auto; padding: 0 var(--spacing-md); }
   .pf-track {
     display: flex; gap: 1.75rem; list-style: none; margin: 0;
-    padding: 0 max(2rem, calc((100vw - 1400px) / 2 + 2rem)) 1.5rem;
+    padding: 0 0 1.5rem;
     overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
     cursor: grab;
@@ -830,7 +830,7 @@ const total = heroSlides.length;
   .pf-sub { font-size: 0.88rem; color: var(--color-limestone); line-height: 1.5; }
   .pf-scrub {
     position: relative;
-    margin: 2rem max(2rem, calc((100vw - 1400px) / 2 + 2rem)) 0;
+    margin: 2rem 0 0;
     height: 22px; display: flex; align-items: center;
     cursor: pointer; touch-action: none; outline: none;
   }
@@ -939,8 +939,8 @@ const total = heroSlides.length;
     .film-grid { grid-template-columns: 1fr; gap: 2rem; max-width: 420px; margin-left: auto; margin-right: auto; }
   }
   @media (max-width: 768px) {
-    .pf-track { padding-left: 2rem; padding-right: 2rem; }
-    .pf-scrub { margin-left: 2rem; margin-right: 2rem; }
+    /* padding moved to .pf container */
+    /* margin moved to .pf container */
     .jhero-slide-cap { padding: 2.25rem 1.75rem 1.75rem; }
     .jhero-media { height: 50vh; min-height: 300px; }
   }
