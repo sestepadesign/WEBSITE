@@ -24,6 +24,36 @@ const content = {
       },
       {
         type: "h2",
+        text: "Web Analytics, Advertising & IP Address Processing"
+      },
+      {
+        type: "p",
+        text: "Subject to your prior, explicit consent collected through our consent management banner (CookieYes) under Google Consent Mode v2, this website uses Google Analytics 4 (GA4), Google Ads, and Meta Pixel to measure website performance, evaluate advertising campaign effectiveness, and personalize ads."
+      },
+      {
+        type: "p",
+        text: "When you grant consent in the EEA, the United Kingdom, or Switzerland, technical browsing data — including IP addresses encrypted and stored using privacy-enhancing technologies — collected by Google Analytics may be shared with our linked Google Ads account for ad measurement, conversion attribution, and ad personalization. Analytics and advertising tags remain disabled by default until you provide consent, and you may modify or withdraw your consent at any time via the cookie settings banner."
+      },
+      {
+        type: "p",
+        text: "To learn more about how Google processes personal data from sites that use its services, please review Google's official privacy documentation:",
+        link: {
+          label: "How Google uses information from sites or apps that use our services (Google Business Data Responsibility Site)",
+          href: "https://business.safety.google/privacy/",
+          external: true
+        }
+      },
+      {
+        type: "p",
+        text: "For detailed information about the categories of cookies used on this website and how to manage them, please consult our",
+        link: {
+          label: "Cookie Policy",
+          href: "/cookies/",
+          external: false
+        }
+      },
+      {
+        type: "h2",
         text: "Rights of the Data Subjects"
       },
       {
@@ -89,6 +119,36 @@ const content = {
       {
         type: "p",
         text: "Los datos personales recabados a través de formularios, correos electrónicos o contacto directo se tratan únicamente para gestionar las consultas de los clientes, ejecutar proyectos de paisajismo y jardinería, y realizar la facturación. La base jurídica es la ejecución de un contrato o el consentimiento del interesado. Los datos se conservan durante los plazos legalmente establecidos."
+      },
+      {
+        type: "h2",
+        text: "Analítica Web, Publicidad y Tratamiento de Direcciones IP"
+      },
+      {
+        type: "p",
+        text: "Previa obtención de su consentimiento explícito a través de nuestro banner de gestión de cookies (CookieYes) bajo Google Consent Mode v2, este sitio web utiliza Google Analytics 4 (GA4), Google Ads y Meta Pixel para medir el rendimiento del sitio, evaluar la eficacia de nuestras campañas publicitarias y personalizar anuncios."
+      },
+      {
+        type: "p",
+        text: "Cuando usted otorga su consentimiento en el EEE, el Reino Unido o Suiza, los datos técnicos de navegación —incluidas las direcciones IP, siempre cifradas y almacenadas con tecnologías de mejora de la privacidad— recopilados por Google Analytics podrán compartirse con nuestra cuenta vinculada de Google Ads para la medición de campañas, atribución de conversiones y personalización de anuncios. Las etiquetas analíticas y publicitarias permanecen desactivadas por defecto hasta que usted preste su consentimiento, pudiendo modificarlo o retirarlo en cualquier momento desde la configuración de cookies."
+      },
+      {
+        type: "p",
+        text: "Para obtener más información sobre cómo Google trata los datos personales de los sitios que utilizan sus servicios, consulte la documentación oficial de privacidad de Google:",
+        link: {
+          label: "Cómo utiliza Google la información de sitios web o aplicaciones que utilizan nuestros servicios (Google Business Data Responsibility Site)",
+          href: "https://business.safety.google/privacy/",
+          external: true
+        }
+      },
+      {
+        type: "p",
+        text: "Para consultar información detallada sobre las categorías de cookies utilizadas en este sitio web y cómo gestionarlas, revise nuestra",
+        link: {
+          label: "Política de Cookies",
+          href: "/es/cookies/",
+          external: false
+        }
       },
       {
         type: "h2",
@@ -160,6 +220,36 @@ const content = {
       },
       {
         type: "h2",
+        text: "Webanalyse, Werbung und Verarbeitung von IP-Adressen"
+      },
+      {
+        type: "p",
+        text: "Vorbehaltlich Ihrer vorherigen, ausdrücklichen Einwilligung über unser Cookie-Einwilligungsbanner (CookieYes) im Rahmen von Google Consent Mode v2 verwendet diese Website Google Analytics 4 (GA4), Google Ads und Meta Pixel, um die Leistung der Website zu messen, die Wirksamkeit von Werbekampagnen auszuwerten und Anzeigen zu personalisieren."
+      },
+      {
+        type: "p",
+        text: "Wenn Sie Ihre Einwilligung im EWR, im Vereinigten Königreich oder in der Schweiz erteilen, können von Google Analytics erfasste technische Nutzungsdaten — einschließlich IP-Adressen, die stets verschlüsselt und mit datenschutzfreundlichen Technologien gespeichert werden — an unser verknüpftes Google-Ads-Konto zur Anzeigenmessung, Conversion-Zuordnung und Anzeigenpersonalisierung übermittelt werden. Analyse- und Werbe-Tags bleiben standardmäßig deaktiviert, bis Sie Ihre Einwilligung erteilen; Sie können Ihre Auswahl jederzeit über die Cookie-Einstellungen ändern oder widerrufen."
+      },
+      {
+        type: "p",
+        text: "Weitere Informationen darüber, wie Google personenbezogene Daten von Websites verarbeitet, die Google-Dienste nutzen, finden Sie in der offiziellen Datenschutzdokumentation von Google:",
+        link: {
+          label: "Wie Google Daten von Websites oder Apps verwendet, auf bzw. in denen unsere Dienste genutzt werden (Google Business Data Responsibility Site)",
+          href: "https://business.safety.google/privacy/",
+          external: true
+        }
+      },
+      {
+        type: "p",
+        text: "Ausführliche Informationen zu den auf dieser Website verwendeten Cookie-Kategorien und deren Verwaltung finden Sie in unserer",
+        link: {
+          label: "Cookie-Richtlinie",
+          href: "/de/cookies/",
+          external: false
+        }
+      },
+      {
+        type: "h2",
         text: "Rechte der betroffenen Personen"
       },
       {
@@ -220,9 +310,27 @@ const page = content[lang];
       <span class="legal-tag">{page.tag}</span>
       <h1 class="legal-title">{page.title}</h1>
       <div class="legal-content">
-        {page.sections.map(section => {
+        {page.sections.map((section: any) => {
           if (section.type === "p") {
-            return <p>{section.text}</p>;
+            return (
+              <p>
+                {section.text}
+                {section.link && (
+                  <>
+                    {' '}
+                    <a
+                      href={section.link.href}
+                      class="legal-link"
+                      target={section.link.external ? "_blank" : undefined}
+                      rel={section.link.external ? "noopener noreferrer" : undefined}
+                    >
+                      {section.link.label}
+                    </a>
+                    {section.link.external ? '' : '.'}
+                  </>
+                )}
+              </p>
+            );
           } else if (section.type === "h2") {
             return <h2>{section.text}</h2>;
           } else if (section.type === "h3") {
@@ -230,7 +338,7 @@ const page = content[lang];
           } else if (section.type === "ul" && section.items) {
             return (
               <ul>
-                {section.items.map(item => (
+                {section.items.map((item: string) => (
                   <li>{item}</li>
                 ))}
               </ul>
@@ -313,5 +421,16 @@ const page = content[lang];
     color: var(--color-charcoal-light);
     margin-bottom: 0.8rem;
     font-weight: 400;
+  }
+
+  .legal-link {
+    color: var(--color-olive-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity 0.2s ease;
+  }
+
+  .legal-link:hover {
+    opacity: 0.75;
   }
 </style>
