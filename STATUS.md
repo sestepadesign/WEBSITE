@@ -16,6 +16,17 @@
 
 ## HISTÓRICO DE SESSÕES (Ordem Cronológica Reversa)
 
+### [2026-12-03] - Claude-Code (Mandato de execução 03/12/2026, Fase 0.3: dados do art. 10 LSSI-CE no aviso legal) — publicado em master
+- **Autor/agente:** Claude-Code. Disco `J:` não acedido. Base: `5310021` (`master`).
+- **Escopo:**
+  - `src/components/site/legal-noticePage.astro` (EN/ES/DE): o texto anunciava os dados do art. 10 da LSSI-CE sem os listar. Acrescentada lista com razão social (S'ESTEPA JARDINERIA INTEGRAL SLU), NIF B07948854, domicílio social (C/ Fra Francesc Palou 6, bajos, local 2, 07010 Palma), dados registrais (Registro Mercantil de Palma de Mallorca, T 1651, F 121, S 8, H PM-32119), email e telefone administrativos e domínio. Data de última atualização: 03/12/2026.
+  - Fontes, confirmadas pelo operador: BORME-A-2021-224-07 (domicílio e dados registrais) e aviso legal publicado em sestepa.com (email e telefone administrativos, distintos do telefone de atendimento de design.sestepa.com).
+  - Mantido "SLU" (forma usada em sestepa.com e no resto da página). Rodapé com a morada de Inca não alterado.
+- **Validação:** build de produção isolado (`python scripts/preview_local.py build`) sem erros, 171 páginas HTML; as 3 páginas verificadas em localhost:4321, sem erros de consola.
+- **Commit:** `0ec318c`. Deploy: push a 03/12/2026 (Cloudflare Pages).
+- **Fase 0 restante:** 0.1 pendente de ação do operador.
+- **Arquivos alterados:** `src/components/site/legal-noticePage.astro`, `STATUS.md`.
+
 ### [2026-12-03] - Claude-Code (Mandato de execução 03/12/2026, Fase 0.2: Meta Pixel condicionado ao consentimento) — publicado em master
 - **Autor/agente:** Claude-Code. Disco `J:` não acedido. Base: `715a8e7` (`master`).
 - **Escopo:**
