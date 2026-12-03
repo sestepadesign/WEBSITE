@@ -16,6 +16,15 @@
 
 ## HISTÓRICO DE SESSÕES (Ordem Cronológica Reversa)
 
+### [2026-12-03] - Claude-Code (Mandato de execução 03/12/2026, Fase 0.2: Meta Pixel condicionado ao consentimento) — publicado em master
+- **Autor/agente:** Claude-Code. Disco `J:` não acedido. Base: `715a8e7` (`master`).
+- **Escopo:**
+  - `src/layouts/Layout.astro`: o `fbevents.js` deixava de ser bloqueado apenas por `fbq('consent','revoke')`; era carregado e o `PageView` era chamado em todas as visitas antes de qualquer escolha no CookieYes. Agora o script da Meta só é carregado, inicializado e o `PageView` só é enviado quando a categoria `advertisement` do CookieYes está concedida (cookie existente ou evento `cookieyes_consent_update`). Revogação posterior chama `fbq('consent','revoke')`. Os eventos `Lead`/`Contact` continuam a depender de `window.fbq` existir.
+- **Validação:** build de produção isolado (`python scripts/preview_local.py build`) sem erros, 171 páginas HTML. Simulação da lógica sobre o `dist/index.html` compilado: sem consentimento, 0 scripts Meta e 0 eventos; com consentimento, 1 script e 1 `PageView`; segunda concessão sem `PageView` duplicado; revogação aplicada.
+- **Commit:** `06bad2a`. Deploy: push a 03/12/2026 (Cloudflare Pages).
+- **Fase 0 restante:** 0.1 pendente de ação do operador; 0.3 pendente de dados societários confirmados pelo operador.
+- **Arquivos alterados:** `src/layouts/Layout.astro`, `STATUS.md`.
+
 ### [2026-11-20] - Antigravity (Auditoria e Melhoria de Tags Google Ads, GTM e Telemetria de Conversão em Produção) — publicado em master
 - **Autor/agente:** Antigravity.
 - **Acesso à unidade J:** Não houve acesso a `J:` (100% isolamento estrito preservado).
