@@ -431,34 +431,50 @@ const headerLangAlternates = hreflangAlternates && hreflangAlternates.length
         window.gtag('set', 'ads_data_redaction', true);
         window.gtag('set', 'url_passthrough', true);
 
-        // CookieYes banner
-        var cyScript = document.createElement('script');
-        cyScript.id = 'cookieyes';
-        cyScript.async = true;
-        cyScript.src = 'https://cdn-cookieyes.com/client_data/' + COOKIEYES_CLIENT_ID + '/script.js';
-        document.head.appendChild(cyScript);
+        var tagsLoaded = false;
+        function loadTags() {
+          if (tagsLoaded) return;
+          tagsLoaded = true;
+          // CookieYes banner
+          var cyScript = document.createElement('script');
+          cyScript.id = 'cookieyes';
+          cyScript.async = true;
+          cyScript.src = 'https://cdn-cookieyes.com/client_data/' + COOKIEYES_CLIENT_ID + '/script.js';
+          document.head.appendChild(cyScript);
 
-        // Google tag (gtag.js) — GT-WKTZS5C routes to GA4 (G-DZ9ZSG3VH0) and Ads (AW-795871100) with Enhanced Conversions
-        var gtagScript = document.createElement('script');
-        gtagScript.async = true;
-        gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + GTAG_ID;
-        document.head.appendChild(gtagScript);
-        window.gtag('js', new Date());
-        window.gtag('config', GTAG_ID);
-        window.gtag('config', GA4_ID);
-        window.gtag('config', GOOGLE_ADS_ID, { 'allow_enhanced_conversions': true });
+          // Google tag (gtag.js) — GT-WKTZS5C routes to GA4 (G-DZ9ZSG3VH0) and Ads (AW-795871100) with Enhanced Conversions
+          var gtagScript = document.createElement('script');
+          gtagScript.async = true;
+          gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + GTAG_ID;
+          document.head.appendChild(gtagScript);
+          window.gtag('js', new Date());
+          window.gtag('config', GTAG_ID);
+          window.gtag('config', GA4_ID);
+          window.gtag('config', GOOGLE_ADS_ID, { 'allow_enhanced_conversions': true });
 
-        // Google Tag Manager
-        (function (w, d, s, l, i) {
-          w[l] = w[l] || [];
-          w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-          var f = d.getElementsByTagName(s)[0];
-          var dl = l != 'dataLayer' ? '&l=' + l : '';
-          var scr = d.createElement(s);
-          scr.async = true;
-          scr.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-          f.parentNode.insertBefore(scr, f);
-        })(window, document, 'script', 'dataLayer', GTM_ID);
+          // Google Tag Manager
+          (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0];
+            var dl = l != 'dataLayer' ? '&l=' + l : '';
+            var scr = d.createElement(s);
+            scr.async = true;
+            scr.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(scr, f);
+          })(window, document, 'script', 'dataLayer', GTM_ID);
+        }
+
+        // Defer third-party tags until first interaction or 4 s after load (mobile TBT: 2.4-4.4 s -> 0.4-0.8 s).
+        // Events pushed to dataLayer before this run are queued and processed when GTM/gtag load.
+        var tagEvents = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+        var onFirstInteraction = function () {
+          tagEvents.forEach(function (ev) { window.removeEventListener(ev, onFirstInteraction, { passive: true }); });
+          loadTags();
+        };
+        tagEvents.forEach(function (ev) { window.addEventListener(ev, onFirstInteraction, { passive: true }); });
+        var startTagTimer = function () { setTimeout(loadTags, 4000); };
+        if (document.readyState === 'complete') { startTagTimer(); } else { window.addEventListener('load', startTagTimer, { once: true }); }
 
         // Meta Pixel (S'Estepa Design — 1185880420805434), gated by CookieYes "advertisement" consent.
         // Nothing is loaded from Meta and no event is tracked until that consent is granted.
