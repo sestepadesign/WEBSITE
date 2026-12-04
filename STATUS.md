@@ -10,11 +10,21 @@
 
 ## CONTEXTO ATUAL (Estado da Aplicação)
 - **Status:** Produção atualizada em `master` com auditoria e aprimoramento das tags do Google Ads (`AW-795871100`), GTM (`GTM-K6MSRJX9`) e `gtag.js` (`GT-WKTZS5C`) em `Layout.astro` e `seo.ts`.
+- **Padrão de Vídeos de Hero (Cloudinary):** A plataforma oficial mandatória para hospedar vídeos pesados de hero/background é o **Cloudinary** (`cloudinary.com`), gerando URL externa de CDN com entrega adaptativa (`f_auto,q_auto`) para proteger o Google PageSpeed e evitar arquivos de vídeo no deploy do Cloudflare Pages.
 - **Último commit técnico anterior:** `69ca30a` (`feat(ux): add For Non-Resident Owners section to homepage and services`).
 
 ---
 
 ## HISTÓRICO DE SESSÕES (Ordem Cronológica Reversa)
+
+### [2026-12-04] - Claude-Code (Vídeo hero da home migrado para o Cloudinary) — publicado em master
+- **Autor/agente:** Claude-Code. Disco `J:` não acedido. Base: `3d8bfc5` (`master`, igual a `origin/master`).
+- **Upload:** `sant_llorenc_hero.mp4` (loop de 29 s, 1920×1080, 10,6 MB) subido pelo operador para o Cloudinary `dzsu8tjpu`, a partir do URL do site → public_id `sant_llorenc_hero_xk4342` (`v1796398903`).
+- **URL de entrega:** `https://res.cloudinary.com/dzsu8tjpu/video/upload/f_auto,q_auto,br_2500k/v1796398903/sant_llorenc_hero_xk4342`. Medido em 04/12: `f_auto,q_auto` sozinho entrega **17,8 MB** (maior do que o original); `q_auto:eco` 13,5 MB; `q_auto:low` 10,1 MB; `br_2500k` **8,4 MB** a 1920 px (escolhido, próximo dos 3,1 Mbps do original); `br_2m` 6,6 MB.
+- **Código:** `HomePage.astro` (`data-src` → Cloudinary; retirado `source.type = 'video/mp4'` porque `f_auto` pode entregar outro formato), `LabHomePreview.astro` (mesmo URL), `public/_redirects` (`/videos/hero-bg.mp4` → URL do Cloudinary). Nenhum texto, meta ou schema alterado (congelamento da home respeitado).
+- **Validação:** preview local (mirror em C:, porta 4325): vídeo carrega do Cloudinary, `readyState 4`, 1920 px, a reproduzir, sem erros na consola.
+- **Removido do deploy (aprovado pelo operador):** `public/videos/sant_llorenc_hero.mp4` (10,6 MB, sem referências no código). Master preservado em `../videos/sant_llorenc_hero_29s_loop.mp4`; continua também no histórico do git.
+- **Arquivos alterados:** `src/components/site/HomePage.astro`, `src/components/site/LabHomePreview.astro`, `public/_redirects`, `public/videos/sant_llorenc_hero.mp4` (removido), `STATUS.md`.
 
 ### [2026-12-04] - Claude-Code (Página de Serviços: argumento decisivo, prova de imprensa e bloco final de projetos) — publicado em master
 - **Autor/agente:** Claude-Code. Disco `J:` não acedido. Base: `8719ad2` (`master`).

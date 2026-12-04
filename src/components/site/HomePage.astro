@@ -379,7 +379,7 @@ const currentTestimonials = testimonialsCopy[lang];
           height="1080"
         />
       </picture>
-      <video autoplay loop muted playsinline class="hero-video" aria-hidden="true" id="heroVideo" data-src="/videos/sant_llorenc_hero.mp4">
+      <video autoplay loop muted playsinline class="hero-video" aria-hidden="true" id="heroVideo" data-src="https://res.cloudinary.com/dzsu8tjpu/video/upload/f_auto,q_auto,br_2500k/v1796398903/sant_llorenc_hero_xk4342">
       </video>
       <div class="hero-overlay"></div>
     </div>
@@ -392,7 +392,6 @@ const currentTestimonials = testimonialsCopy[lang];
           if (video && !video.querySelector('source')) {
             var source = document.createElement('source');
             source.src = video.getAttribute('data-src');
-            source.type = 'video/mp4';
             video.appendChild(source);
           }
         }
