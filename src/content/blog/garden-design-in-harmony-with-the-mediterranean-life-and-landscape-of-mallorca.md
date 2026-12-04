@@ -155,4 +155,4 @@ For commercial and architectural spaces, sustainability and visual presence go h
 
 ---
 
-Every garden in this collection reflects the same principle: when design respects Mallorca's light, soil, and seasonal rhythm, the landscape becomes more vibrant — and more effortless to live in — with every passing year. If you are planning a finca, villa, terrace, or hospitality project on the island, [explore our services](/garden-design-mallorca-landscape-management-villas-fincas/) or [get in touch with our studio](/contact/).
+Every garden in this collection reflects the same principle: when design respects Mallorca's light, soil, and seasonal rhythm, the landscape becomes more vibrant — and more effortless to live in — with every passing year. If you are planning a finca, villa, terrace, or hospitality project on the island, [explore our services](/garden-design-services-mallorca/) or [get in touch with our studio](/contact/).

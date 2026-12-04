@@ -43,14 +43,21 @@
 
 # Resolvendo rotas antigas/fantasmas em espanhol (SEO)
 /es/inicio/  /es/  301
-/es/paisajismo-y-diseno-de-jardines-en-mallorca-desde-terrazas-hasta-fincas/  /es/diseno-de-jardines-mallorca/  301
+/es/paisajismo-y-diseno-de-jardines-en-mallorca-desde-terrazas-hasta-fincas/  /es/  301
 
 # URLs huérfanas detectadas en Search Console con tráfico real (auditoría 2026-07-03)
-# Exact-match keyword slugs -> services page (the pillar page for "garden design mallorca").
-# 2026-09-01: sent to the homepage (cadef94). 2026-10-13: reverted to the services page after
-# the term slipped from pos ~5.5 to ~7.9 (28-day ~10.0); approved by the operator (docs/search exports).
-/garden-design-mallorca/  /garden-design-mallorca-landscape-management-villas-fincas/  301
-/garden-design-mallorca-in-mediterranean-style-from-terrace-to-fincas-in-mallorca/  /garden-design-mallorca-landscape-management-villas-fincas/  301
+# Exact-match keyword slugs -> homepage.
+# 2026-09-01: sent to the homepage (cadef94). 2026-10-13: reverted to the services page (2176b4f).
+# 2026-12-04: back to the homepage by operator decision (live GSC: these URLs never ranked,
+# mobile stable 6.5/7.7/7.7/6.8, the 13/10 revert recovered nothing). See STATUS.md. Do not revert.
+/garden-design-mallorca/  /  301
+/garden-design-mallorca-in-mediterranean-style-from-terrace-to-fincas-in-mallorca/  /  301
+
+# Services page moved 2026-12-04 (Mashamba model). The old services URLs go to each
+# language's homepage by operator decision; the new page starts without history. Do not revert.
+/garden-design-mallorca-landscape-management-villas-fincas/  /  301
+/es/diseno-de-jardines-mallorca/  /es/  301
+/de/gartengestaltung-mallorca/  /de/  301
 
 # 2026-09-01: legacy URLs with real 3-month impression history in Search Console
 # (Performance report in docs/search/). /landscapingmallorca/ ranked ~pos 20 for
@@ -82,7 +89,7 @@
 /de/category/3d-renders-de  /de/portfolio/  301
 /es/category/cartera/  /es/portfolio/  301
 /es/category/cartera  /es/portfolio/  301
-/de/2d-und-3d-entwurf/  /de/gartengestaltung-mallorca/  301
+/de/2d-und-3d-entwurf/  /de/gartengestaltung-leistungen-mallorca/  301
 /de/landschafts-garten-design-von-der-terrasse-bis-zu-den-fincas-3/  /de/  301
 /de/wie-erstellt-man-einen-landschaftsentwurf/  /de/blog/  301
 /de/erhohen-sie-ihren-lebensstil-auf-mallorca-wo-ihr-garten-zum-grosten-raum-ihres-modernen-finca-anwesens-wird/  /de/blog/  301
@@ -124,7 +131,7 @@
 /en/gallery/  /gallery/  301
 /en/press/  /press/  301
 /en/portfolio/  /portfolio/  301
-/en/services/  /garden-design-mallorca-landscape-management-villas-fincas/  301
+/en/services/  /garden-design-services-mallorca/  301
 /en/blog/  /blog/  301
 
 # Campos canonical slug (WordPress primary)
@@ -178,9 +185,9 @@
 /de/entdecken-sie-die-kunst-der-gartengestaltung/  /de/  301
 
 # Alternate services URLs from WordPress sitemap
-/services/  /garden-design-mallorca-landscape-management-villas-fincas/  301
-/es/servicios/  /es/diseno-de-jardines-mallorca/  301
-/de/dienstleistungen/  /de/gartengestaltung-mallorca/  301
+/services/  /garden-design-services-mallorca/  301
+/es/servicios/  /es/servicios-diseno-jardines-mallorca/  301
+/de/dienstleistungen/  /de/gartengestaltung-leistungen-mallorca/  301
 
 # --- project-url-redirects (auto-generated) ---
 # Internal Astro slugs → design.sestepa.com canonical URLs

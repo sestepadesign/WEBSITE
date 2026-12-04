@@ -25,9 +25,9 @@ export const SITE_PAGES: Record<SitePageId, Record<SiteLocale, string>> = {
   gallery: { en: '/gallery/', es: '/es/galeria/', de: '/de/galerie/' },
   portfolio: { en: '/portfolio/', es: '/es/portfolio/', de: '/de/portfolio/' },
   services: {
-    en: '/garden-design-mallorca-landscape-management-villas-fincas/',
-    es: '/es/diseno-de-jardines-mallorca/',
-    de: '/de/gartengestaltung-mallorca/',
+    en: '/garden-design-services-mallorca/',
+    es: '/es/servicios-diseno-jardines-mallorca/',
+    de: '/de/gartengestaltung-leistungen-mallorca/',
   },
   press: { en: '/press/', es: '/es/prensa/', de: '/de/presse/' },
   'legal-notice': {

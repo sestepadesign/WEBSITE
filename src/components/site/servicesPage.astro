@@ -14,9 +14,13 @@ const content = servicesContent[lang];
 
 const t = (key: keyof (typeof ui)[typeof lang]) => ui[lang][key] || key;
 
-// Hero background — a project shot distinct from the homepage hero.
+// Hero background — Santa Ponsa (infinity pool, sea view), distinct from the homepage hero.
+// Desktop 1920x1280 (~220 KB); mobile 750x1000 portrait crop (< 100 KB) for mobile LCP.
 const heroImage =
-  '/portfolio/crestatx-garden-design/garden-design-mallorca-crestatx-garden-design-sestepa.webp';
+  '/portfolio/santa-ponsa/images/garden-design-mallorca-santa-ponsa-infinity-pool-sea-view-services-hero-sestepa.webp';
+const heroImageMobile =
+  '/portfolio/santa-ponsa/images/garden-design-mallorca-santa-ponsa-infinity-pool-sea-view-services-hero-sestepa-mobile.webp';
+
 
 const heroCta = {
   en: 'Start a conversation',
@@ -29,13 +33,30 @@ const heroCta = {
   title={content.seoTitle || `S'Estepa Design | ${content.title}`}
   description={content.metaDescription}
   lang={lang}
+  preloadImages={[
+    { href: heroImageMobile, media: '(max-width: 768px)' },
+    { href: heroImage, media: '(min-width: 769px)' },
+  ]}
 >
   <section class="svc-hero">
-    <img class="svc-hero-bg" src={heroImage} alt="" loading="eager" fetchpriority="high" />
+    <picture>
+      <source media="(max-width: 768px)" srcset={heroImageMobile} width="750" height="1000" />
+      <img
+        class="svc-hero-bg"
+        src={heroImage}
+        alt=""
+        width="1920"
+        height="1280"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
     <div class="svc-hero-veil"></div>
     <div class="svc-hero-inner">
       <span class="section-tag">{content.tag}</span>
-      <h1 class="svc-hero-title">{content.heroHeadline}</h1>
+      <h1 class="svc-hero-title">{content.h1}</h1>
+      <p class="svc-hero-headline">{content.heroHeadline}</p>
       <p class="svc-hero-lead">{content.heroLead}</p>
       <a href={getPagePath('contact', lang)} class="cta-button svc-hero-cta">{heroCta}</a>
     </div>
@@ -43,7 +64,31 @@ const heroCta = {
 
   <article class="services-page section-padding">
     <div class="container">
-      <header class="page-header">
+      <section class="svc-philosophy">
+        {content.philosophy.map((block) => (
+          <div class="svc-philosophy-block">
+            <h2 class="svc-philosophy-title">{block.title}</h2>
+            <p class="svc-philosophy-text">{block.text}</p>
+          </div>
+        ))}
+      </section>
+
+      <section class="svc-process">
+        <h2 class="svc-process-heading">{content.processTitle}</h2>
+        <ol class="svc-process-steps">
+          {content.process.map((step, index) => (
+            <li class="svc-process-step">
+              <span class="svc-process-num">{String(index + 1).padStart(2, '0')}</span>
+              <h3 class="svc-process-title">{step.title}</h3>
+              <p class="svc-process-text">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <NonResidentOwners lang={lang} />
+
+      <header class="page-header svc-offer-header">
         <h2 class="page-title">{content.title}</h2>
         {content.subtitle && <p class="page-subtitle">{content.subtitle}</p>}
         <p class="page-intro">{content.intro}</p>
@@ -87,8 +132,9 @@ const heroCta = {
                 </svg>
               )}
             </div>
-            <h2 class="service-title">{item.title}</h2>
+            <h3 class="service-title">{item.title}</h3>
             <p class="service-text">{item.text}</p>
+            <a href={getPagePath(item.linkUrl as SitePageId, lang)} class="service-link">{item.linkText}</a>
           </section>
         ))}
       </div>
@@ -96,17 +142,13 @@ const heroCta = {
 
 
       <section class="services-list-section">
-        <h2 class="services-list-heading">
-          {lang === 'en' && 'Our Services'}
-          {lang === 'es' && 'Nuestros Servicios'}
-          {lang === 'de' && 'Unsere Leistungen'}
-        </h2>
+        <h2 class="services-list-heading">{content.includedTitle}</h2>
         <ul class="services-bullets">
           {lang === 'es' && (
             <>
               <li>Concepción, ejecución llave en mano y mantenimiento de jardines, fincas y terrazas.</li>
               <li>Análisis previo del terreno, topografía y composición del suelo calcáreo.</li>
-              <li>Propuesta conceptual, planos a escala 2D y visualización arquitectónica 3D.</li>
+              <li>Propuesta conceptual y planos técnicos a escala.</li>
               <li>Definición del trazado general del jardín, zonificación e integración de terrazas y piscinas.</li>
               <li>Selección botánica mediterránea y composición de plantaciones resilientes.</li>
               <li>Suministro y plantación de ejemplares monumentales y árboles centenarios (olivos, algarrobos, cipreses).</li>
@@ -122,7 +164,7 @@ const heroCta = {
             <>
               <li>Turnkey design, full construction, and ecological care of estate gardens, villas, and terraces.</li>
               <li>Prior site analysis, topography, and calcareous soil assessment.</li>
-              <li>Conceptual masterplans, 2D scaled technical layouts, and 3D architectural renders.</li>
+              <li>Conceptual masterplans and scaled technical plans.</li>
               <li>General landscape zoning and seamless integration with pool terraces, pergolas, and outdoor living areas.</li>
               <li>Mediterranean botanical curation and drought-resilient planting composition.</li>
               <li>Sourcing and installation of mature and centenary specimen trees (ancient olives, carobs, cypresses).</li>
@@ -138,7 +180,7 @@ const heroCta = {
             <>
               <li>Schlüsselfertige Planung, Bauausführung und Pflege von Finca-Gärten, Villen und Dachterrassen.</li>
               <li>Standortanalyse, Topografie und Untersuchung der kalkhaltigen Bodenbeschaffenheit.</li>
-              <li>Konzeptionelle Masterpläne, maßstabsgetreue 2D-Pläne und 3D-Architekturvisualisierungen.</li>
+              <li>Konzeptionelle Masterpläne und maßstabsgetreue technische Pläne.</li>
               <li>Zonierung der Außenanlagen und nahtlose Integration von Poolterrassen und Pergolen.</li>
               <li>Mediterrane Pflanzplanung: Auswahl und Komposition trockenheitsresistenter Flora.</li>
               <li>Beschaffung und Pflanzung jahrhundertealter Solitärbäume (alte Olivenbäume, Johannisbrotbäume, Zypressen).</li>
@@ -182,8 +224,6 @@ const heroCta = {
         </div>
       </section>
 
-      <NonResidentOwners lang={lang} />
-
       <div class="cta-panel">
         <p>
           {lang === 'en' && 'Mediterranean gardens with an authentic Mallorcan DNA.'}
@@ -191,7 +231,7 @@ const heroCta = {
           {lang === 'de' && 'Mediterrane Gärten mit authentischer mallorquinischer DNA.'}
         </p>
         <a href={getPagePath('contact', lang)} class="cta-button">
-          {t('contact.form.submit')}
+          {content.ctaLabel}
         </a>
       </div>
     </div>
@@ -283,6 +323,101 @@ const heroCta = {
     }
     .svc-hero-inner {
       padding-bottom: 3rem;
+    }
+  }
+
+  .svc-hero-headline {
+    font-family: var(--font-serif);
+    font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+    line-height: 1.4;
+    max-width: 34ch;
+    color: rgba(255, 255, 255, 0.95);
+    margin: 0 0 1rem;
+  }
+
+  /* Philosophy */
+  .svc-philosophy {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    margin-bottom: 5rem;
+  }
+
+  .svc-philosophy-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--color-charcoal);
+    margin-bottom: 1rem;
+  }
+
+  .svc-philosophy-text {
+    line-height: 1.8;
+    color: var(--color-charcoal-light);
+  }
+
+  /* Process */
+  .svc-process {
+    margin-bottom: 5rem;
+    padding-top: 4rem;
+    border-top: 1px solid var(--color-sand-dark);
+  }
+
+  .svc-process-heading {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 400;
+    color: var(--color-charcoal);
+    margin-bottom: 2.5rem;
+  }
+
+  .svc-process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .svc-process-num {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    color: var(--color-olive);
+    margin-bottom: 0.75rem;
+  }
+
+  .svc-process-title {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--color-charcoal);
+    margin-bottom: 0.75rem;
+  }
+
+  .svc-process-text {
+    line-height: 1.75;
+    color: var(--color-charcoal-light);
+  }
+
+  .svc-offer-header {
+    margin-top: 5rem;
+  }
+
+  @media (max-width: 1024px) {
+    .svc-philosophy,
+    .svc-process-steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .svc-philosophy,
+    .svc-process-steps {
+      grid-template-columns: 1fr;
+      gap: 2rem;
     }
   }
 
