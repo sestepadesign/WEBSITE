@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { ui } from '../../data/translations';
 import { servicesContent } from '../../data/services';
-import { getPagePath } from '../../lib/urls';
+import { getPagePath, getProjectPath } from '../../lib/urls';
 import { projects, getProjectLocation } from '../../data/projects';
 import ProjectCard from '../ProjectCard.astro';
 import NonResidentOwners from '../NonResidentOwners.astro';
@@ -21,6 +21,33 @@ const heroImage =
 const heroImageMobile =
   '/portfolio/santa-ponsa/images/garden-design-mallorca-santa-ponsa-infinity-pool-sea-view-services-hero-sestepa-mobile.webp';
 
+
+// Closing projects block (same pattern as the project pages' footer): portfolio order
+// (PORTFOLIO_PROJECT_ORDER), skipping binissalem-courtyard (render cover) — operator decision
+// 2026-12-04 (jardin-mediterraneo kept by operator decision).
+const closingSlugs = [
+  'sant-llorenc',
+  'finca-garden-campos-mallorca',
+  'jardin-mediterraneo',
+  'binissalem',
+  'santa-ponsa',
+];
+const closingProjects = closingSlugs
+  .map((slug) => projects.find((p) => p.slug === slug && !p.hidden))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+const [closingLead, ...closingRest] = closingProjects;
+const projectAlt = (p: (typeof projects)[number]) => {
+  const loc = getProjectLocation(p, lang);
+  return `${p[lang].title} — Garden Design ${loc.toLowerCase().includes('mallorca') ? loc : `${loc}, Mallorca`}`;
+};
+const discoverLabel = { en: 'Discover →', es: 'Descubrir →', de: 'Entdecken →' }[lang];
+
+// Discreet third-party proof: internal link to the article on the press page.
+const pressLink = {
+  en: 'Top Landscape & Garden Designers in Mallorca',
+  es: 'Los mejores paisajistas y diseñadores de jardines de Mallorca',
+  de: 'Die besten Landschafts- und Gartendesigner Mallorcas',
+}[lang];
 
 const heroCta = {
   en: 'Start a conversation',
@@ -59,6 +86,7 @@ const heroCta = {
       <p class="svc-hero-headline">{content.heroHeadline}</p>
       <p class="svc-hero-lead">{content.heroLead}</p>
       <a href={getPagePath('contact', lang)} class="cta-button svc-hero-cta">{heroCta}</a>
+      <a href={`${getPagePath('press', lang)}#top-landscape-garden-designers-mallorca`} class="svc-hero-press">{pressLink} &rarr;</a>
     </div>
   </section>
 
@@ -236,6 +264,28 @@ const heroCta = {
       </div>
     </div>
   </article>
+
+  {closingLead && (
+    <section class="svc-closing" aria-label={lang === 'es' ? 'Proyectos' : lang === 'de' ? 'Projekte' : 'Projects'}>
+      <a href={getProjectPath(closingLead.slug, lang)} class="svc-closing-lead">
+        <img src={closingLead.cover} alt={projectAlt(closingLead)} loading="lazy" decoding="async" class="svc-closing-img" />
+        <span class="svc-closing-overlay"></span>
+        <span class="svc-closing-lead-content">
+          <h2 class="svc-closing-lead-title">{closingLead[lang].title}</h2>
+          <span class="svc-closing-cta">{discoverLabel}</span>
+        </span>
+      </a>
+      <div class="svc-closing-grid">
+        {closingRest.map((p) => (
+          <a href={getProjectPath(p.slug, lang)} class="svc-closing-card">
+            <img src={p.cover} alt={projectAlt(p)} loading="lazy" decoding="async" class="svc-closing-img" />
+            <span class="svc-closing-overlay"></span>
+            <h3 class="svc-closing-card-title">{p[lang].title}</h3>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
 </Layout>
 
 <style>
@@ -333,6 +383,148 @@ const heroCta = {
     max-width: 34ch;
     color: rgba(255, 255, 255, 0.95);
     margin: 0 0 1rem;
+  }
+
+  .svc-hero-press {
+    display: block;
+    width: fit-content;
+    margin-top: 1.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.85);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    padding-bottom: 0.2rem;
+  }
+
+  .svc-hero-press:hover {
+    color: var(--color-white);
+    border-bottom-color: var(--color-white);
+  }
+
+  /* Closing projects block (mirrors ProjectDetail next-project banner + strip) */
+  .svc-closing {
+    background-color: var(--color-charcoal);
+  }
+
+  .svc-closing-lead,
+  .svc-closing-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--color-white);
+    text-align: center;
+  }
+
+  .svc-closing-lead {
+    height: 45vh;
+    min-height: 350px;
+  }
+
+  .svc-closing-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.8s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .svc-closing-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.6) 100%);
+  }
+
+  .svc-closing-lead-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--spacing-md);
+  }
+
+  .svc-closing-lead-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    color: var(--color-white);
+    margin-bottom: 2rem;
+  }
+
+  .svc-closing-cta {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    padding-bottom: 0.4rem;
+  }
+
+  .svc-closing-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    border-top: 2px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .svc-closing-card {
+    height: clamp(260px, 30vh, 360px);
+  }
+
+  .svc-closing-card-title {
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 1.8vw, 1.85rem);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    line-height: 1.25;
+    color: var(--color-white);
+    margin: 0;
+    padding: 0 1.25rem;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  .svc-closing-lead:hover .svc-closing-img,
+  .svc-closing-card:hover .svc-closing-img {
+    transform: scale(1.04);
+  }
+
+  .svc-closing-lead:hover .svc-closing-cta {
+    border-color: var(--color-white);
+  }
+
+  @media (max-width: 1024px) {
+    .svc-closing-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .svc-closing-card {
+      height: 250px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .svc-closing-lead {
+      height: 35vh;
+      min-height: 280px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .svc-closing-grid {
+      grid-template-columns: 1fr;
+    }
+    .svc-closing-card {
+      height: 210px;
+    }
   }
 
   /* Philosophy */

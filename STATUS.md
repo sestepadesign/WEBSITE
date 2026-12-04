@@ -16,6 +16,15 @@
 
 ## HISTÓRICO DE SESSÕES (Ordem Cronológica Reversa)
 
+### [2026-12-04] - Claude-Code (Página de Serviços: argumento decisivo, prova de imprensa e bloco final de projetos) — publicado em master
+- **Autor/agente:** Claude-Code. Disco `J:` não acedido. Base: `8719ad2` (`master`).
+- **Blocos de filosofia (EN/ES/DE), após auditoria de Mashamba, Mallorca Garden Design, Studio Terraforma e Piet Oudolf:** (1) "Native knowledge of the Mallorcan landscape" — fundador nascido e formado em Maiorca, técnico agrícola e paisagista (pedra en sec, flora endémica, solos calcários); (2) "Designed and built under one responsibility" — equipa própria constrói o que desenha, uma única gestora de projeto (os dois concorrentes principais subcontratam a obra); (3) plantação resiliente, sem alteração.
+- **Ano de fundação:** retirados "1999" e "três décadas" desta página (hero e meta descriptions EN/ES/DE). Decisão do operador: a data fica só para a página About; a home mantém o texto até ao fim do congelamento (jan/2027). O schema mantém `foundingDate`.
+- **Prova de terceiros:** link discreto no hero para o artigo de Helen Cummins (abril/2026) na página de imprensa (âncora `#top-landscape-garden-designers-mallorca`, acrescentada em `pressPage.astro`). Link interno em vez de externo, para manter o visitante no site.
+- **Bloco final de projetos:** mesmo padrão do rodapé das páginas de projeto (banner grande + 4 cartões), com "Discover →" em vez de "Next Project". Ordem da página de projetos: Sant Llorenç, Campos, Jardín Mediterráneo, Binissalem, Santa Ponsa (Binissalem Courtyard saltado por ter capa em render; decisão do operador).
+- **Validação:** build de produção sem erros; 1 `<h1>` por idioma; âncora presente na imprensa EN/ES/DE; nenhuma menção visível a 1999.
+- **Arquivos alterados:** `src/data/services.ts`, `src/components/site/servicesPage.astro`, `src/components/site/pressPage.astro`, `STATUS.md`.
+
 ### [2026-12-04] - Claude-Code (Nova página de Serviços, modelo Mashamba; URLs antigos de Serviços → home) — publicado em master
 - **Autor/agente:** Claude-Code. Disco `J:` não acedido. Base: `acd76e9` (`master`). Prompt: `docs/auditorias/seo-posicionamento-organico/2026-12-04_Prompt_Pagina_Servicos.md`.
 - **Rotas novas:** `/garden-design-services-mallorca/`, `/es/servicios-diseno-jardines-mallorca/`, `/de/gartengestaltung-leistungen-mallorca/` (`site-urls.ts`, ficheiros em `src/pages/` renomeados, `generate-page-wrappers.mjs`, `llms.txt`, link interno de um artigo do blog).

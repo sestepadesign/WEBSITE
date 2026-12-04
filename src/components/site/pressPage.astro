@@ -61,6 +61,7 @@ const publicationDates = [
 
 const publications = [
   {
+    id: "top-landscape-garden-designers-mallorca",
     magazine: "Helen Cummins",
     title: {
       en: "TOP LANDSCAPE & GARDEN DESIGNERS IN MALLORCA",
@@ -286,7 +287,7 @@ const publications = [
 
       <div class="press-list">
         {publications.map((pub, index) => (
-          <div class="press-row">
+          <div class="press-row" id={pub.id}>
             <!-- Meta Column -->
             <div class="press-meta-card">
               <span class="pub-magazine">{pub.magazine}</span>
@@ -559,6 +560,7 @@ const publications = [
   }
 
   .press-row {
+    scroll-margin-top: 7rem;
     display: grid;
     grid-template-columns: 350px 1fr;
     gap: 4rem;
