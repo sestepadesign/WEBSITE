@@ -96,18 +96,20 @@ export const onRequestPost = async ({ request, env }) => {
     return jsonResponse({ ok: false, error: 'upstream_failed' }, { status: 502 });
   }
 
-  // Optional Server-Side Meta Conversions API (CAPI) dispatch if META_CAPI_TOKEN is configured in Cloudflare Pages env
+  // Optional Server-Side Meta Conversions API (CAPI) dispatch if META_CAPI_TOKEN is configured in Cloudflare Pages env.
+  // Sent only when the visitor granted CookieYes "advertisement" consent (same gate as the browser Pixel in Layout.astro).
   const capiToken = env.META_CAPI_TOKEN;
   const pixelId = env.META_PIXEL_ID || DEFAULT_META_PIXEL_ID;
-  if (capiToken && pixelId) {
+  const requestCookies = request.headers.get('Cookie') || '';
+  const hasAdConsent = /advertisement:yes/i.test(getCookieValue(requestCookies, 'cookieyes-consent') || '');
+  if (capiToken && pixelId && hasAdConsent) {
     try {
       const eventName = type === 'whatsapp' ? 'Contact' : 'Lead';
       const eventId = typeof body.event_id === 'string' && body.event_id.trim()
         ? body.event_id.trim()
         : `${type}_${Date.now()}`;
-      const cookieHeader = request.headers.get('Cookie') || '';
-      const fbp = getCookieValue(cookieHeader, '_fbp');
-      const fbc = getCookieValue(cookieHeader, '_fbc');
+      const fbp = getCookieValue(requestCookies, '_fbp');
+      const fbc = getCookieValue(requestCookies, '_fbc');
       const clientIp = request.headers.get('CF-Connecting-IP') || undefined;
       const userAgent = request.headers.get('User-Agent') || undefined;
       const referer = request.headers.get('Referer') || 'https://design.sestepa.com/';
