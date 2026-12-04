@@ -16,6 +16,13 @@
 
 ## HISTÓRICO DE SESSÕES (Ordem Cronológica Reversa)
 
+### [2026-12-04] - Claude-Code (Meta description da home revertida para a versão anterior a 17/11) — publicado em master
+- **Autor/agente:** Claude-Code. Disco `J:` não acedido. Base: `7051ef7` (`master`).
+- **Escopo:** `src/components/site/HomePage.astro` (EN/ES/DE): meta descriptions repostas exatamente como antes do commit `215307f` (17/11/2026). Decisão do operador: rejeita "Bespoke 2D/3D design and full construction" (posicionamento desfasado). Titles inalterados.
+- **Dados GSC (home EN, 03–16/11 vs 17–30/11):** cliques 2 vs 4, impressões 1.493 vs 4.102, CTR 0,1% em ambos, posição 23,9 vs 31,9. Sem volume para medir efeito da descrição; o problema é posição (desktop).
+- **CONGELAMENTO:** home sem alterações de title, texto ou estrutura até meados de janeiro de 2027, para isolar o diagnóstico da queda desktop de 19/11.
+- **Arquivos alterados:** `src/components/site/HomePage.astro`, `STATUS.md`.
+
 ### [2026-12-03] - Claude-Code (Mandato de execução 03/12/2026, Fase 0.3: dados do art. 10 LSSI-CE no aviso legal) — publicado em master
 - **Autor/agente:** Claude-Code. Disco `J:` não acedido. Base: `5310021` (`master`).
 - **Escopo:**
