@@ -17,6 +17,14 @@
 
 ## HISTÓRICO DE SESSÕES (Ordem Cronológica Reversa)
 
+### [2026-12-04] - Claude-Code (Ponto 0.2: Meta Pixel e CAPI só com consentimento de publicidade) — publicado em master
+- **Autor/agente:** Claude-Code. Disco `J:` não acedido. Base: `2f288e1` (`master`, igual a `origin/master`).
+- **Verificado:** o Pixel no navegador já estava condicionado ao consentimento `advertisement` do CookieYes (`06bad2a`, 03/12, `Layout.astro`).
+- **Corrigido:** `functions/api/leads.js` enviava o evento CAPI (`Lead`/`Contact`, com IP, user agent e email/telefone em SHA-256) à Meta sem verificar consentimento. Agora só envia se o cookie `cookieyes-consent` do pedido contiver `advertisement:yes`. O registo do lead (Sheets/email) não muda.
+- **Testes:** script Node com `fetch` simulado, 6 casos (contacto e WhatsApp; aceite, recusado, sem cookie, cookie codificado em URL) — todos OK: lead sempre registado, Meta só com consentimento.
+- **Efeito esperado:** o Meta Ads passa a contar menos conversões (só visitantes que aceitaram publicidade).
+- **Commit:** `1a27469`. **Arquivos alterados:** `functions/api/leads.js`, `STATUS.md`.
+
 ### [2026-12-04] - Claude-Code (Vídeo hero da home migrado para o Cloudinary) — publicado em master
 - **Autor/agente:** Claude-Code. Disco `J:` não acedido. Base: `3d8bfc5` (`master`, igual a `origin/master`).
 - **Upload:** `sant_llorenc_hero.mp4` (loop de 29 s, 1920×1080, 10,6 MB) subido pelo operador para o Cloudinary `dzsu8tjpu`, a partir do URL do site → public_id `sant_llorenc_hero_xk4342` (`v1796398903`).
