@@ -17,6 +17,12 @@
 
 ## HISTÓRICO DE SESSÕES (Ordem Cronológica Reversa)
 
+### [2026-12-08] - Antigravity (Correção hreflang em /es/como-se-crea-un-diseno-paisajistico/) — publicado em master
+- **Autor/agente:** Antigravity. Disco `J:` não acedido.
+- **Escopo:** `src/pages/es/como-se-crea-un-diseno-paisajistico.astro`: adicionado `hreflangAlternates` explícito (`es` e `x-default` apontando para `https://design.sestepa.com/es/como-se-crea-un-diseno-paisajistico/`), evitando o fallback de `getAlternatePath()` para as homepages (`/`, `/es/`, `/de/`).
+- **Validação:** build de produção isolado (`python scripts/preview_local.py build`) concluído sem erros; `<head>` de `dist/es/como-se-crea-un-diseno-paisajistico/index.html` verificado com `canonical`, `hreflang="es"` e `hreflang="x-default"` apontando para si própria.
+- **Arquivos alterados:** `src/pages/es/como-se-crea-un-diseno-paisajistico.astro`, `STATUS.md`.
+
 ### [2026-12-08] - Antigravity (Contraste e leitura do hero da página de Serviços) — publicado em master
 - **Autor/agente:** Antigravity. Disco `J:` não acedido.
 - **Escopo:** `src/components/site/servicesPage.astro`: reforço do contraste do texto sobre a foto do hero (Santa Ponsa) em desktop e mobile.
