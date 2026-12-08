@@ -17,6 +17,22 @@
 
 ## HISTÓRICO DE SESSÕES (Ordem Cronológica Reversa)
 
+### [2026-12-08] - Antigravity (Contraste e leitura do hero da página de Serviços) — publicado em master
+- **Autor/agente:** Antigravity. Disco `J:` não acedido.
+- **Escopo:** `src/components/site/servicesPage.astro`: reforço do contraste do texto sobre a foto do hero (Santa Ponsa) em desktop e mobile.
+  - `.svc-hero-veil`: substituído o gradiente `to top` (que deixava o topo quase transparente em `0.12`–`0.28` sobre o céu claro) por camadas direcionais (`90deg` à esquerda `0.78` → `0.22` à direita + gradiente vertical `0.45`/`0.25`/`0.52` no desktop; gradiente vertical uniforme `0.64`/`0.58`/`0.72` no mobile `<= 768px`).
+  - `.svc-hero-inner`: adicionado `text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45)` (removido em `.svc-hero-cta`), cor da tag `.section-tag` ajustada para `rgba(255, 255, 255, 0.9)`, `.svc-hero-headline` para `var(--color-white)`, `.svc-hero-lead` para `rgba(255, 255, 255, 0.96)` e `.svc-hero-press` para `rgba(255, 255, 255, 0.92)` com borda `rgba(255, 255, 255, 0.55)`.
+- **Validação:** build de produção isolado (`python scripts/preview_local.py build`) concluído sem erros (163 páginas geradas, 171 HTML indexados pelo Pagefind).
+- **Arquivos alterados:** `src/components/site/servicesPage.astro`, `STATUS.md`.
+
+### [2026-12-08] - Antigravity (Fase 2: clusters hreflang completos no sitemap com en/es/de e x-default) — publicado em master
+- **Autor/agente:** Antigravity. Disco `J:` não acedido.
+- **Escopo:**
+  - `src/lib/blog-sitemap.mjs`: substituídos códigos regionais (`en-US`, `es-ES`, `de-DE`) por `en`, `es`, `de` + `x-default` (apontando para EN) nos posts de blog traduzidos; adicionada `readSiteSitemapAlternates()` lendo `SITE_PAGES` e `PROJECT_PUBLIC_PATHS` de `src/data/site-urls.ts` para gerar clusters completos (`en`, `es`, `de`, `x-default`) em páginas estáticas e projetos com slugs localizados.
+  - `astro.config.mjs`: alterado `i18n.locales` do `@astrojs/sitemap` para `{ en: 'en', es: 'es', de: 'de' }` e atualizado `serialize` para aplicar `siteAlternates[p]` fora do blog, alinhando `sitemap-0.xml` ao `<head>` de `Layout.astro`.
+- **Validação:** build isolado (`python scripts/preview_local.py build`) concluído sem erros (`exit code 0`, 163 páginas geradas, Pagefind com 169 páginas); `sitemap-0.xml` verificado sem `en-US`/`es-ES`/`de-DE` e com clusters completos de 4 links (`en`, `es`, `de`, `x-default`) para páginas, projetos e posts traduzidos.
+- **Arquivos alterados:** `astro.config.mjs`, `src/lib/blog-sitemap.mjs`, `STATUS.md`.
+
 ### [2026-12-04] - Claude-Code (Ponto 0.2: Meta Pixel e CAPI só com consentimento de publicidade) — publicado em master
 - **Autor/agente:** Claude-Code. Disco `J:` não acedido. Base: `2f288e1` (`master`, igual a `origin/master`).
 - **Verificado:** o Pixel no navegador já estava condicionado ao consentimento `advertisement` do CookieYes (`06bad2a`, 03/12, `Layout.astro`).
