@@ -1,12 +1,13 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { readBlogSitemapData, NOINDEX_PATHS } from './src/lib/blog-sitemap.mjs';
+import { readBlogSitemapData, readSiteSitemapAlternates, NOINDEX_PATHS } from './src/lib/blog-sitemap.mjs';
 
 const SITE = 'https://design.sestepa.com';
 
 const { noindex: noindexBlog, lastmod: blogLastmod, alternates: blogAlternates, all: blogPaths } =
   readBlogSitemapData();
+const siteAlternates = readSiteSitemapAlternates();
 /**
  * Legacy project-slug aliases (see PROJECT_PATH_ALIASES in src/data/site-urls.ts).
  * Each of these either 301-redirects to the canonical project URL or serves 200
@@ -45,9 +46,9 @@ export default defineConfig({
       i18n: {
         defaultLocale: 'en',
         locales: {
-          en: 'en-US',
-          es: 'es-ES',
-          de: 'de-DE',
+          en: 'en',
+          es: 'es',
+          de: 'de',
         },
       },
       // Drop noindex pages — they otherwise trip Search Console's
@@ -59,10 +60,11 @@ export default defineConfig({
         // get none rather than a misleading per-deploy date.
         const lm = blogLastmod[p];
         if (lm) item.lastmod = lm;
-        // Fix hreflang for blog posts: @astrojs/sitemap's i18n guesser mislinks
-        // them because EN lives at /slug/ but ES/DE at /xx/blog/slug/. Replace
-        // with the correct trio (translated posts) or drop it (EN-only posts).
+        // Fix hreflang clusters: @astrojs/sitemap only auto-pairs identical
+        // slugs, so blog posts and localised static/project slugs need
+        // explicit (en, es, de, x-default) clusters.
         if (blogPaths.has(p)) item.links = blogAlternates[p];
+        else if (siteAlternates[p]) item.links = siteAlternates[p];
         return item;
       },
     }),

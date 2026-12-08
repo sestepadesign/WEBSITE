@@ -10,7 +10,7 @@ import path from 'node:path';
 
 const SITE = 'https://design.sestepa.com';
 const BLOG_DIR = path.resolve('./src/content/blog');
-const LOCALE_TAG = { en: 'en-US', es: 'es-ES', de: 'de-DE' };
+const SITE_URLS_PATH = path.resolve('./src/data/site-urls.ts');
 
 function frontmatter(src) {
   const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(src);
@@ -61,11 +61,48 @@ export function readBlogSitemapData() {
   const alternates = {};
   for (const [slug, langs] of Object.entries(bySlug)) {
     if (!(langs.has('en') && langs.has('es') && langs.has('de'))) continue;
-    const links = ['en', 'es', 'de'].map((l) => ({ lang: LOCALE_TAG[l], url: `${SITE}${urlFor(l, slug)}` }));
+    const links = [
+      ...['en', 'es', 'de'].map((l) => ({ lang: l, url: `${SITE}${urlFor(l, slug)}` })),
+      { lang: 'x-default', url: `${SITE}${urlFor('en', slug)}` },
+    ];
     for (const l of ['en', 'es', 'de']) alternates[urlFor(l, slug)] = links;
   }
 
   return { noindex, lastmod, alternates, all };
+}
+
+/**
+ * Parses SITE_PAGES and PROJECT_PUBLIC_PATHS from src/data/site-urls.ts
+ * to build complete (en, es, de, x-default) hreflang clusters for pages
+ * whose localised slugs differ per language.
+ */
+export function readSiteSitemapAlternates() {
+  const source = fs.readFileSync(SITE_URLS_PATH, 'utf8');
+  const alternates = {};
+
+  for (const constName of ['SITE_PAGES', 'PROJECT_PUBLIC_PATHS']) {
+    const block = source.match(
+      new RegExp(`export const ${constName}[\\s\\S]*?=\\s*\\{([\\s\\S]*?)\\n\\};`),
+    )?.[1];
+    if (!block) continue;
+
+    const entries = block.matchAll(
+      /['"]?[\w-]+['"]?:\s*\{\s*en:\s*'([^']+)',\s*es:\s*'([^']+)',\s*de:\s*'([^']+)',?\s*\}/g,
+    );
+    for (const [, en, es, de] of entries) {
+      const links = [
+        { lang: 'en', url: `${SITE}${en}` },
+        { lang: 'es', url: `${SITE}${es}` },
+        { lang: 'de', url: `${SITE}${de}` },
+        { lang: 'x-default', url: `${SITE}${en}` },
+      ];
+      alternates[en] = links;
+      alternates[es] = links;
+      alternates[de] = links;
+    }
+  }
+
+  return alternates;
 }
 
 // Non-blog pages that render <meta name="robots" content="noindex"> and must
