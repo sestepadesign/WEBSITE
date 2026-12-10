@@ -189,6 +189,14 @@
 /es/servicios/  /es/servicios-diseno-jardines-mallorca/  301
 /de/dienstleistungen/  /de/gartengestaltung-leistungen-mallorca/  301
 
+# Projects alias -> portfolio (EN / ES / DE)
+/projects/  /portfolio/  301
+/projects  /portfolio/  301
+/es/projects/  /es/portfolio/  301
+/es/projects  /es/portfolio/  301
+/de/projects/  /de/portfolio/  301
+/de/projects  /de/portfolio/  301
+
 # --- project-url-redirects (auto-generated) ---
 # Internal Astro slugs → design.sestepa.com canonical URLs
 /crestatx/  /crestatx-garden-design/  301

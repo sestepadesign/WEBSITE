@@ -17,6 +17,12 @@
 
 ## HISTÓRICO DE SESSÕES (Ordem Cronológica Reversa)
 
+### [2026-12-10] - Antigravity (Redirects 301 de /projects nos 3 idiomas para /portfolio/) — publicado em master
+- **Autor/agente:** Antigravity. Disco `J:` não acedido.
+- **Escopo:** `public/_redirects`: adicionados redirects 301 estáticos de `/projects/` (`/projects`), `/es/projects/` (`/es/projects`) e `/de/projects/` (`/de/projects`) para `/portfolio/`, `/es/portfolio/` e `/de/portfolio/`, respectivamente (antes do bloco de regras dinâmicas com splat).
+- **Validação:** build de produção isolado (`python scripts/preview_local.py build`) concluído sem erros e `dist/_redirects` verificado.
+- **Arquivos alterados:** `public/_redirects`, `STATUS.md`.
+
 ### [2026-12-08] - Antigravity (Correção hreflang em /es/como-se-crea-un-diseno-paisajistico/) — publicado em master
 - **Autor/agente:** Antigravity. Disco `J:` não acedido.
 - **Escopo:** `src/pages/es/como-se-crea-un-diseno-paisajistico.astro`: adicionado `hreflangAlternates` explícito (`es` e `x-default` apontando para `https://design.sestepa.com/es/como-se-crea-un-diseno-paisajistico/`), evitando o fallback de `getAlternatePath()` para as homepages (`/`, `/es/`, `/de/`).
