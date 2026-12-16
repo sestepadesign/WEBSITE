@@ -17,6 +17,19 @@
 
 ## HISTÓRICO DE SESSÕES (Ordem Cronológica Reversa)
 
+### [2026-12-16] - Antigravity (Feed RSS em /rss.xml para autopublicação no Pinterest) — publicado em master
+- **Autor/agente:** Antigravity. Disco `J:` não acedido.
+- **Escopo:** Criação de endpoint estático RSS 2.0 (`src/pages/rss.xml.ts`) para autopublicação no Pinterest (`https://design.sestepa.com/rss.xml`), listando projetos visíveis do portfólio e posts publicados do blog em inglês (`noindex: false`, `draft: false`) com `<enclosure>` (MIME type e tamanho em bytes reais), `<media:content>` (dimensões de `image-dimensions.json`), descrições limpas (HTML removido) e `<guid>` únicos; adicionada tag `<link rel="alternate" type="application/rss+xml">` em `src/layouts/Layout.astro`.
+- **Validação:** Build de produção isolado (`python scripts/preview_local.py build`) concluído sem erros (`exit code 0`, 163 páginas geradas); `dist/rss.xml` verificado (273 linhas, XML válido com projetos e artigos).
+- **Arquivos criados/alterados:** [rss.xml.ts](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/codigo/src/pages/rss.xml.ts), [Layout.astro](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/codigo/src/layouts/Layout.astro), [STATUS.md](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/codigo/STATUS.md).
+- **Próximos passos:** Conectar `https://design.sestepa.com/rss.xml` na tela de importação do Pinterest (`https://es.pinterest.com/settings/import/`) e selecionar o board de destino.
+
+### [2026-12-12] - Antigravity (Regra mandatória de hiperlinks clicáveis para arquivos, pastas do Drive, rotas e localhost) — governança do projeto
+- **Autor/agente:** Antigravity. Disco `J:` não acedido.
+- **Escopo:** Criação e propagação da regra permanente `always_on` proibindo caminhos, arquivos, pastas, rotas ou URLs não clicáveis (em crases ou texto puro) e padronizando: (a) arquivos locais via `file:///` com `/` e codificação URL (`%20`, `%28`, `%29`, `%27`); (b) pastas e subpastas do Google Drive via link direto `https://drive.google.com/drive/folders/<ID>` resolvido com `gdrive readonly` em sandbox; (c) rotas web e previews `localhost` sempre com protocolo explícito (`https://` / `http://`) clicável.
+- **Arquivos criados/alterados:** [links-clicaveis-obrigatorios.md](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/.agents/rules/links-clicaveis-obrigatorios.md), [codigo/.agents/rules/links-clicaveis-obrigatorios.md](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/codigo/.agents/rules/links-clicaveis-obrigatorios.md), [GEMINI.md](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/GEMINI.md), [codigo/GEMINI.md](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/codigo/GEMINI.md), [AGENTS.md](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/.agents/AGENTS.md), [codigo/.agents/AGENTS.md](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/codigo/.agents/AGENTS.md), [CLAUDE.md](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/codigo/CLAUDE.md), [ONDE-ESTA-TUDO.md](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/ONDE-ESTA-TUDO.md), [codigo/docs/ONDE-ESTA-TUDO.md](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/codigo/docs/ONDE-ESTA-TUDO.md), [STATUS.md](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/codigo/STATUS.md).
+- **Próximos passos:** Regra ativa automaticamente (`trigger: always_on`) em todas as sessões futuras de qualquer agente no workspace S'Estepa Design; sem alterações em ativos públicos de build/deploy do site.
+
 ### [2026-12-10] - Antigravity (Redirects 301 de /projects nos 3 idiomas para /portfolio/) — publicado em master
 - **Autor/agente:** Antigravity. Disco `J:` não acedido.
 - **Escopo:** `public/_redirects`: adicionados redirects 301 estáticos de `/projects/` (`/projects`), `/es/projects/` (`/es/projects`) e `/de/projects/` (`/de/projects`) para `/portfolio/`, `/es/portfolio/` e `/de/portfolio/`, respectivamente (antes do bloco de regras dinâmicas com splat).

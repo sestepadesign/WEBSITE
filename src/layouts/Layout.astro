@@ -142,6 +142,7 @@ const headerLangAlternates = hreflangAlternates && hreflangAlternates.length
       <meta name="robots" content="index, follow, max-image-preview:large" />
     )}
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" type="application/rss+xml" title="S'Estepa Design RSS" href="https://design.sestepa.com/rss.xml" />
 
     {hreflangLinks.map(({ hreflang, href }) => (
       <link rel="alternate" hreflang={hreflang} href={href} />
