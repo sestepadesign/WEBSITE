@@ -75,13 +75,32 @@ export const GET: APIRoute = async () => {
   const dimsMap = imageDimensions as Record<string, { w?: number; h?: number }>;
   const items: RssItem[] = [];
 
-  // 1. Visible portfolio projects (English canonical URLs + cover image)
+  // 1. Visible portfolio projects (English canonical URLs + best vertical image when available)
   for (const project of projects) {
     if (project.hidden) continue;
     const publicPath = PROJECT_PUBLIC_PATHS[project.slug]?.en;
     if (!publicPath) continue;
 
-    const imgPath = project.cover || project.ogImage;
+    // Prefer a vertical (portrait, h > w) image from the project gallery for higher Pinterest CTR
+    const candidateImages = [
+      ...project.images.map((img) => `/portfolio/${project.slug}/images/${img}`),
+      ...(project.galleryChapters ?? []).flatMap((ch) =>
+        ch.photos.map((img) => `/portfolio/${project.slug}/images/${ch.dir}/${img}`),
+      ),
+    ];
+
+    let imgPath = project.cover || project.ogImage;
+    let bestPortraitArea = 0;
+    for (const candidate of candidateImages) {
+      const d = dimsMap[candidate];
+      if (d?.w && d?.h && d.h > d.w && getPublicFileSize(candidate) > 0) {
+        const area = d.w * d.h;
+        if (area > bestPortraitArea) {
+          bestPortraitArea = area;
+          imgPath = candidate;
+        }
+      }
+    }
     if (!imgPath) continue;
 
     const link = `${SITE_URL}${publicPath}`;
@@ -89,7 +108,7 @@ export const GET: APIRoute = async () => {
     const pubDate = new Date(Date.UTC(yearNum, 5, 1, 10, 0, 0));
 
     const summaryParts = [
-      project.en.subtitle,
+      `Garden design in Mallorca — ${project.en.subtitle}`,
       project.en.description[0] ?? '',
       project.en.botanical ? `Key species: ${project.en.botanical}` : '',
     ].filter(Boolean);
@@ -99,7 +118,7 @@ export const GET: APIRoute = async () => {
     if (imageLength === 0) continue;
 
     items.push({
-      title: `${project.en.title} — ${project.location}`,
+      title: `${project.en.title} — Garden Design Mallorca | ${project.location}`,
       link,
       guid: `${link}#${project.slug}`,
       description: truncate(stripHtml(summaryParts.join(' · '))),

@@ -17,6 +17,28 @@
 
 ## HISTÓRICO DE SESSÕES (Ordem Cronológica Reversa)
 
+### [2026-12-18] - Antigravity (Otimização RSS vertical + CSV de Fresh Pins + board Garden Design Mallorca) — publicado em master
+- **Autor/agente:** Antigravity. Disco `J:` não acedido.
+- **Escopo:**
+  - `src/pages/rss.xml.ts`: atualização do feed RSS para priorizar automaticamente fotos verticais (`h > w` em `image-dimensions.json`) quando o projeto possui, mantendo fallback para `cover`/`ogImage`, e inclusão da expressão `Garden Design Mallorca` nos títulos e descrições dos projetos.
+  - `scripts/generate-pinterest-csv.mjs`: script gerador do arquivo [pinterest-bulk-pins-mallorca.csv](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/docs/pinterest-bulk-pins-mallorca.csv) (67 Fresh Pins priorizando imagens verticais de cada projeto com títulos SEO, descrições botânicas e links UTM para importação em massa no Pinterest).
+  - Pinterest `@sestepadesign`: board `Mallorca Gardens` renomeado para [Garden Design Mallorca](https://es.pinterest.com/sestepadesign/garden-design-mallorca/) com descrição SEO atualizada e 45 Pins preservados.
+- **Validação:** Script gerador executado (`67 Pins` gravados em `docs/pinterest-bulk-pins-mallorca.csv`); build de produção isolado (`python scripts/preview_local.py build`) concluído sem erros (`exit code 0`, 163 páginas geradas) e `dist/rss.xml` verificado.
+- **Arquivos criados/alterados:** [rss.xml.ts](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/codigo/src/pages/rss.xml.ts), [generate-pinterest-csv.mjs](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/codigo/scripts/generate-pinterest-csv.mjs), [pinterest-bulk-pins-mallorca.csv](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/docs/pinterest-bulk-pins-mallorca.csv), [STATUS.md](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/codigo/STATUS.md).
+- **Próximos passos:** Subir [pinterest-bulk-pins-mallorca.csv](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/docs/pinterest-bulk-pins-mallorca.csv) em `https://es.pinterest.com/settings/import/` (opção Upload .csv or .txt file).
+
+### [2026-12-16] - Antigravity (Google Doc "titulos, paragrafos e fotos sestepa design" com fotos do site) — documentação Drive
+- **Autor/agente:** Antigravity. Disco `J:` não acedido.
+- **Escopo:** Criação do segundo Google Doc [titulos, paragrafos e fotos sestepa design](https://docs.google.com/document/d/14vYmxt0igM0pgTLVD0noLa9mFjP-zuBh3Ov6_bvLbAY/edit) na pasta [INSTAGRAM CALENDARIO SET-DEZ 2026](https://drive.google.com/drive/folders/1ELetOCqEdEsEXFertSlS_xr_UU2qb6w3), inserindo entre cada título e parágrafo os links e imagens ilustrativas do site [https://design.sestepa.com/](https://design.sestepa.com/) (18 imagens JPG embutidas diretamente por URL do site e 3 projetos em WebP no site com link direto para a foto no site e tentativa de inserção via JPG do calendário).
+- **Arquivos criados/alterados:** [titulos, paragrafos e fotos sestepa design](https://docs.google.com/document/d/14vYmxt0igM0pgTLVD0noLa9mFjP-zuBh3Ov6_bvLbAY/edit), [STATUS.md](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/codigo/STATUS.md).
+- **Próximos passos:** Documento pronto para consulta no Google Drive; nenhuma alteração em código de produção.
+
+### [2026-12-16] - Antigravity (Google Doc "titulos e paragrafos sestepa design" a partir do calendário Instagram) — documentação Drive
+- **Autor/agente:** Antigravity. Disco `J:` não acedido.
+- **Escopo:** Leitura de todas as legendas dos 93 posts em [INSTAGRAM CALENDARIO SET-DEZ 2026](https://drive.google.com/drive/folders/1ELetOCqEdEsEXFertSlS_xr_UU2qb6w3) (`001` a `093`, cobrindo os 10 projetos de jardins, os 10 temas de paisagismo e a retrospectiva de 2026), extraindo exclusivamente os títulos e parágrafos sobre jardins em EN e ES (sem hashtags, sem URLs/CTAs e sem metadados editoriais/SEO), e criação do Google Doc [titulos e paragrafos sestepa design](https://docs.google.com/document/d/1F-6PJTh1SgCPzYBYxDh6r0gsLE8h5LNhlUPoKO-q7mY/edit) na pasta do calendário.
+- **Arquivos criados/alterados:** [titulos e paragrafos sestepa design](https://docs.google.com/document/d/1F-6PJTh1SgCPzYBYxDh6r0gsLE8h5LNhlUPoKO-q7mY/edit), [STATUS.md](file:///G:/Meu%20Drive/1.%20WEBSITES/sestepa-design/codigo/STATUS.md).
+- **Próximos passos:** Documento pronto para consulta e revisão no Google Drive; nenhuma alteração em código de produção.
+
 ### [2026-12-16] - Antigravity (Feed RSS em /rss.xml para autopublicação no Pinterest) — publicado em master
 - **Autor/agente:** Antigravity. Disco `J:` não acedido.
 - **Escopo:** Criação de endpoint estático RSS 2.0 (`src/pages/rss.xml.ts`) para autopublicação no Pinterest (`https://design.sestepa.com/rss.xml`), listando projetos visíveis do portfólio e posts publicados do blog em inglês (`noindex: false`, `draft: false`) com `<enclosure>` (MIME type e tamanho em bytes reais), `<media:content>` (dimensões de `image-dimensions.json`), descrições limpas (HTML removido) e `<guid>` únicos; adicionada tag `<link rel="alternate" type="application/rss+xml">` em `src/layouts/Layout.astro`.
